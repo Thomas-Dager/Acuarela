@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <radialGradient id="pearBase" cx="38%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#E8F086"/>
+      <stop offset="55%" stop-color="#C5D453"/>
+      <stop offset="100%" stop-color="#96A832"/>
+    </radialGradient>
+    <radialGradient id="pearBlush" cx="72%" cy="62%" r="45%">
+      <stop offset="0%" stop-color="#D4653B" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#D4653B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="420" fill="#FAFAFA"/>
+  <ellipse cx="322" cy="348" rx="110" ry="22" fill="#595570" fill-opacity="0.3"/>
+  <path d="M298 112 C326 112 342 155 352 190 C372 222 396 254 388 296 C380 332 344 348 300 348 C256 348 220 332 212 296 C204 254 228 222 248 190 C258 155 270 112 298 112 Z" fill="url(#pearBase)"/>
+  <path d="M298 112 C326 112 342 155 352 190 C372 222 396 254 388 296 C380 332 344 348 300 348 C256 348 220 332 212 296 C204 254 228 222 248 190 C258 155 270 112 298 112 Z" fill="url(#pearBlush)"/>
+  <ellipse cx="260" cy="240" rx="14" ry="30" transform="rotate(-12 260 240)" fill="#FFFFFF" fill-opacity="0.52"/>
+  <path d="M298 114 Q304 88 318 76" stroke="#6E4E34" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

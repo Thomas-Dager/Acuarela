@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#539BD6"/>
+      <stop offset="65%" stop-color="#9CD0F2"/>
+      <stop offset="100%" stop-color="#E3F2FC"/>
+    </linearGradient>
+    <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#84B852"/>
+      <stop offset="100%" stop-color="#3E6B38"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#skyGrad)"/>
+  <path d="M90 140 C90 118 118 104 142 114 C155 92 198 92 212 118 C236 116 254 134 246 154 L88 154 Z" fill="#FFFFFF" fill-opacity="0.92"/>
+  <path d="M330 118 C332 98 358 88 378 98 C394 76 436 80 448 104 C470 104 484 122 478 138 L328 138 Z" fill="#FFFFFF" fill-opacity="0.9"/>
+  <path d="M0 290 Q175 230 350 268 T600 248 L600 420 L0 420 Z" fill="url(#hillGrad)"/>
+</svg>

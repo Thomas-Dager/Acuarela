@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="lakeSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8C4E0"/>
+      <stop offset="60%" stop-color="#F2C98A"/>
+      <stop offset="100%" stop-color="#FAE5C3"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#lakeSky)"/>
+  <path d="M0 210 L110 135 L220 185 L350 112 L485 178 L600 138 L600 265 L0 265 Z" fill="#9AB4D4"/>
+  <path d="M0 235 L95 182 L215 224 L340 165 L475 225 L600 185 L600 272 L0 272 Z" fill="#58789E"/>
+  <rect y="268" width="600" height="152" fill="#E8D2AF"/>
+  <path d="M0 268 L600 268 L600 325 L0 310 Z" fill="#7D98B8" fill-opacity="0.45"/>
+  <path d="M0 320 L185 285 L295 340 L0 390 Z" fill="#294537"/>
+  <path d="M360 365 L510 305 L600 325 L600 420 L260 420 Z" fill="#294537"/>
+  <line x1="210" y1="305" x2="340" y2="305" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.65"/>
+  <line x1="240" y1="322" x2="380" y2="322" stroke="#58789E" stroke-width="3" stroke-opacity="0.5"/>
+</svg>

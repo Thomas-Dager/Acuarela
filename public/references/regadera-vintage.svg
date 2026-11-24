@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="canGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#99CBEB"/>
+      <stop offset="45%" stop-color="#619EC7"/>
+      <stop offset="100%" stop-color="#2C4D6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="#FAFAFA"/>
+  <ellipse cx="310" cy="346" rx="140" ry="22" fill="#5D6B7A" fill-opacity="0.3"/>
+  <path d="M235 162 C235 92 385 92 385 162" stroke="#2C4D6E" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M390 250 C455 245 458 175 390 175" stroke="#2C4D6E" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M232 290 L132 162 L148 148 L244 252 Z" fill="#477BA1"/>
+  <ellipse cx="134" cy="148" rx="14" ry="24" transform="rotate(-40 134 148)" fill="#B88542"/>
+  <path d="M225 165 L214 330 C214 344 396 344 396 330 L385 165 Z" fill="url(#canGrad)"/>
+  <ellipse cx="305" cy="165" rx="80" ry="18" fill="#2C4D6E"/>
+  <rect x="248" y="192" width="16" height="125" rx="6" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="274" y="192" width="6" height="125" rx="3" fill="#FFFFFF" fill-opacity="0.45"/>
+</svg>

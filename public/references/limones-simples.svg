@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <radialGradient id="lemonBody" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF7A6"/>
+      <stop offset="45%" stop-color="#F5DC38"/>
+      <stop offset="100%" stop-color="#D69E18"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7EC254"/>
+      <stop offset="100%" stop-color="#3E782B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="#FAFAFA"/>
+  <ellipse cx="320" cy="318" rx="150" ry="26" fill="#7A8CA8" fill-opacity="0.35"/>
+  <path d="M195 235 C195 168 250 138 308 138 C365 138 418 170 422 225 C426 276 372 308 308 308 C245 308 195 280 195 235 Z" fill="url(#lemonBody)"/>
+  <ellipse cx="268" cy="182" rx="28" ry="12" transform="rotate(-18 268 182)" fill="#FFFFFF" fill-opacity="0.82"/>
+  <path d="M405 182 C448 135 505 138 518 168 C492 204 438 208 405 182 Z" fill="url(#leafGrad)"/>
+  <path d="M405 182 L488 162" stroke="#2F5922" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M398 184 Q414 176 420 165" stroke="#5A7834" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

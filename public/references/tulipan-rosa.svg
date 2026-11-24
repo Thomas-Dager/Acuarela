@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="tulipOuter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7C2D5"/>
+      <stop offset="65%" stop-color="#E66C97"/>
+      <stop offset="100%" stop-color="#B8255F"/>
+    </linearGradient>
+    <linearGradient id="tulipCenter" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F299B8"/>
+      <stop offset="100%" stop-color="#A11B50"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="#FAFAFA"/>
+  <path d="M300 225 L300 378" stroke="#4A7D36" stroke-width="8" stroke-linecap="round"/>
+  <path d="M300 355 C235 315 215 245 228 202 C258 248 282 308 300 355 Z" fill="#5D9445" fill-opacity="0.86"/>
+  <path d="M300 365 C365 322 385 255 372 212 C345 255 322 315 300 365 Z" fill="#4A7D36" fill-opacity="0.9"/>
+  <path d="M240 120 C225 182 248 232 300 232 C292 175 272 135 240 120 Z" fill="url(#tulipOuter)"/>
+  <path d="M360 120 C375 182 352 232 300 232 C308 175 328 135 360 120 Z" fill="url(#tulipOuter)"/>
+  <path d="M300 92 C265 135 262 225 300 234 C338 225 335 135 300 92 Z" fill="url(#tulipCenter)"/>
+</svg>
