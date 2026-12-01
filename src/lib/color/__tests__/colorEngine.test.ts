@@ -19,6 +19,13 @@ import {
 } from "@/lib/color/kubelkaMunk";
 import { buildMixingChart } from "@/lib/color/mixingChart";
 import { solveColorRecipes } from "@/lib/color/recipeSolver";
+import {
+  analyzePairMixing,
+  explorePaletteFamily,
+  generateVolumeCompanion,
+  rgbToArtistWheelAngle,
+  simulateGlaze,
+} from "@/lib/color/colorAnalysis";
 import type { CatalogPigment, UserPigment } from "@/types/studio";
 
 function toUserPigment(cat: CatalogPigment, idx = 0): UserPigment {
@@ -198,5 +205,69 @@ describe("Solver de Recetas y Carta de Mezclas", () => {
     expect(matrix[1][1].isDiagonal).toBe(true);
     expect(matrix[0][2].isDiagonal).toBe(false);
     expect(matrix[0][2].hex).toMatch(/^#[0-9A-F]{6}$/);
+  });
+});
+
+describe("Rueda Cromática, Análisis de Mutación, Tonalidades y Volumen", () => {
+  const cotman12 = PRESET_SETS.find((s) => s.id === "wn-cotman-12")!
+    .pigmentIds.map((id, i) => toUserPigment(CATALOG_BY_ID.get(id)!, i));
+
+  it("rgbToArtistWheelAngle ubica Rojo, Amarillo, Verde y Azul en la rueda RYB artística", () => {
+    expect(rgbToArtistWheelAngle("#FF0000")).toBe(0);
+    expect(rgbToArtistWheelAngle("#FFFF00")).toBe(120);
+    expect(rgbToArtistWheelAngle("#00FF00")).toBe(180);
+    expect(rgbToArtistWheelAngle("#0000FF")).toBe(240);
+  });
+
+  it("analyzePairMixing distingue mezclas que NO se mutean vs. complementarios que se mutean", () => {
+    const lemon = toUserPigment(CATALOG_BY_ID.get("wn-cotman-lemon-yellow")!);
+    const cerulean = toUserPigment(
+      CATALOG_BY_ID.get("wn-cotman-cerulean-blue")!
+    );
+    const ultramarine = toUserPigment(
+      CATALOG_BY_ID.get("wn-cotman-ultramarine")!
+    );
+    const burntSienna = toUserPigment(
+      CATALOG_BY_ID.get("wn-cotman-burnt-sienna")!
+    );
+
+    const cleanPair = analyzePairMixing(lemon, cerulean, 0.35);
+    expect(cleanPair.steps).toHaveLength(7);
+    expect(cleanPair.verdict).toBe("vibrante");
+
+    const mutedPair = analyzePairMixing(ultramarine, burntSienna, 0.35);
+    expect(mutedPair.verdict).toBe("muteado");
+  });
+
+  it("explorePaletteFamily('verdes') genera verdes limpios, orgánicos y sombras con Cotman 12", () => {
+    const t0 = performance.now();
+    const res = explorePaletteFamily(cotman12, "verdes");
+    const elapsed = performance.now() - t0;
+
+    expect(elapsed).toBeLessThan(120);
+    expect(res.vibrantes.length).toBeGreaterThan(0);
+    expect(res.naturales.length).toBeGreaterThan(0);
+    expect(res.sombras.length).toBeGreaterThan(0);
+
+    const emptyRes = explorePaletteFamily([], "verdes");
+    expect(emptyRes.vibrantes).toEqual([]);
+  });
+
+  it("simulateGlaze y generateVolumeCompanion funcionan y manejan paleta vacía", () => {
+    const lemon = toUserPigment(CATALOG_BY_ID.get("wn-cotman-lemon-yellow")!);
+    const ultramarine = toUserPigment(
+      CATALOG_BY_ID.get("wn-cotman-ultramarine")!
+    );
+    const glaze = simulateGlaze(lemon, 0.65, ultramarine, 0.45);
+    expect(glaze.glazeHex).toMatch(/^#[0-9A-F]{6}$/);
+    expect(glaze.wetMixHex).toMatch(/^#[0-9A-F]{6}$/);
+
+    const volume = generateVolumeCompanion("#54963A", cotman12);
+    expect(volume).toHaveLength(4);
+    expect(volume[0].recipe).not.toBeNull();
+
+    const volumeEmpty = generateVolumeCompanion("#54963A", []);
+    expect(volumeEmpty).toHaveLength(4);
+    expect(volumeEmpty[0].recipe).toBeNull();
   });
 });

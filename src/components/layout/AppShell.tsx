@@ -11,6 +11,7 @@ import {
   GraduationCap,
   Cloud,
   HardDrive,
+  Compass,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useStudioStore } from "@/store/useStudioStore";
@@ -23,6 +24,12 @@ const NAV_ITEMS = [
     label: "Mezclador",
     shortLabel: "Mezclar",
     icon: Pipette,
+  },
+  {
+    href: "/asistente",
+    label: "Asistente",
+    shortLabel: "Asistente",
+    icon: Compass,
   },
   {
     href: "/agua-y-paleta",
@@ -183,7 +190,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="md:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#E5E5E5] bg-[#FFFFFF]/95 backdrop-blur-sm"
         aria-label="Navegación móvil"
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = isRouteActive(item.href);

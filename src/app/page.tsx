@@ -5,10 +5,13 @@ import {
   Palette,
   Sliders,
   Pipette,
-  Droplets,
   GraduationCap,
   ArrowRight,
   BookOpen,
+  Compass,
+  SwatchBook,
+  FlaskConical,
+  Layers,
 } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useStudioStore } from "@/store/useStudioStore";
@@ -157,16 +160,68 @@ export default function HomePage() {
       {/* Accesos directos rápidos */}
       <section className="space-y-3">
         <h2 className="text-sm font-semibold text-[#171717]">
-          Accesos rápidos para pintar ahora
+          Tu segunda mano derecha para pintar ahora
         </h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Link
+            href="/mezclador?tab=wheel"
+            className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#171717] transition-colors space-y-1.5"
+          >
+            <Compass className="h-4 w-4 text-[#171717]" />
+            <p className="text-sm font-semibold text-[#171717]">
+              Rueda Cromática de tu paleta
+            </p>
+            <p className="text-xs text-[#525252]">
+              Mirá qué pigmentos mezclan limpio y cuáles se mutean para sombras.
+            </p>
+          </Link>
+
+          <Link
+            href="/mezclador?tab=tonal&family=verdes"
+            className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#171717] transition-colors space-y-1.5"
+          >
+            <SwatchBook className="h-4 w-4 text-[#171717]" />
+            <p className="text-sm font-semibold text-[#171717]">
+              Verdes de Bosque y Tonalidades
+            </p>
+            <p className="text-xs text-[#525252]">
+              Explorá todos los tonos alcanzables separados en limpios, orgánicos y sombras.
+            </p>
+          </Link>
+
+          <Link
+            href="/asistente"
+            className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#171717] transition-colors space-y-1.5"
+          >
+            <Layers className="h-4 w-4 text-[#171717]" />
+            <p className="text-sm font-semibold text-[#171717]">
+              Asistente Anti-Plano & Valores
+            </p>
+            <p className="text-xs text-[#525252]">
+              Planos de profundidad, chequeo en blanco y negro, sombras vivas y timer.
+            </p>
+          </Link>
+
+          <Link
+            href="/mezclador?tab=freelab"
+            className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#171717] transition-colors space-y-1.5"
+          >
+            <FlaskConical className="h-4 w-4 text-[#171717]" />
+            <p className="text-sm font-semibold text-[#171717]">
+              Pocillo Libre & Veladuras
+            </p>
+            <p className="text-xs text-[#525252]">
+              Combiná gotas de 1 a 3 pigmentos o compará mezcla húmeda vs. veladura.
+            </p>
+          </Link>
+
           <Link
             href="/mezclador"
             className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#171717] transition-colors space-y-1.5"
           >
             <Sliders className="h-4 w-4 text-[#171717]" />
             <p className="text-sm font-semibold text-[#171717]">
-              Mezclar un color
+              Mezclar un color objetivo
             </p>
             <p className="text-xs text-[#525252]">
               Encontrá las proporciones exactas con tus colores activos.
@@ -183,19 +238,6 @@ export default function HomePage() {
             </p>
             <p className="text-xs text-[#525252]">
               Subí cualquier imagen y tocá un punto para saber cómo mezclarlo.
-            </p>
-          </Link>
-
-          <Link
-            href="/agua-y-paleta"
-            className="rounded-xl border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#171717] transition-colors space-y-1.5"
-          >
-            <Droplets className="h-4 w-4 text-[#171717]" />
-            <p className="text-sm font-semibold text-[#171717]">
-              Consistencias de agua
-            </p>
-            <p className="text-xs text-[#525252]">
-              Guía Té → Mantequilla, coliflores y cuándo limpiar tu paleta.
             </p>
           </Link>
         </div>
